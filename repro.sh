@@ -36,7 +36,8 @@ if [[ ! -f "${report}" ]]; then
 fi
 
 echo "--- ${report}"
-cat "${report}"
+# The report names each file by its absolute path; print it from src/ on.
+sed -E 's#^.*[\\/](src[\\/]main[\\/])#\1#' "${report}"
 echo "---"
 count=$(grep -c '\[HalfFloat\]' "${report}" || true)
 if [[ "${count}" -gt 0 ]]; then
